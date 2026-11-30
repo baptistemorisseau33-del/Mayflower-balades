@@ -1,0 +1,252 @@
+0|El parque de los artistas|Estatuas · Monumento a Maupassant
+1|La Rotonda de Chartres|Arquitectura · Ledoux, 1787
+2|La Naumaquia|Capricho · El jardín del duque de Chartres
+3|El salto de Garnerin|Hazaña · 22 de octubre de 1797
+4|Museo Cernuschi|Colección · Avenue Velasquez
+5|Museo Nissim de Camondo|Palacete · 63 rue de Monceau
+6|Museo Jacquemart-André|Palacete · Boulevard Haussmann
+7|Proust, 45 rue de Courcelles|Domicilio de escritor · Rue de Courcelles
+8|La quesería Lyre|Afinado de quesos · 98 rue des Dames
+9|Pleincœur|Pastelería · 64 rue des Batignolles
+10|Sainte-Marie des Batignolles|Iglesia del pueblo · 1829
+11|El Square des Batignolles|Jardín · 1862
+12|Boulangerie Baptiste|Panadería · 17 rue des Moines
+13|El mercado cubierto de las Batignolles|Mercado · 96 bis rue Lemercier
+14|Parque Martin Luther King|Parque · 2007–2020
+15|La Cité des Fleurs|Callejón privado · 1847
+16|El Café Guerbois|Impresionistas · avenue de Clichy
+17|El puente de Europa|Pintura · Caillebotte y Monet, 1877
+18|El mariscal Moncey|Monumento · Amédée Doublemard
+19|Cementerio de Montmartre|Reposo de artistas · Desde 1825
+20|Saint-Augustin, la iglesia de hierro|Iglesia · Victor Baltard, 1860–1871
+21|El Moulin Rouge|Cabaret · 6 de octubre de 1889
+22|El salón de Ary Scheffer|Museo de la Vida Romántica · Años 1830
+23|La casa de Gustave Moreau|Museo de artista · 1895
+24|La Trinité de Messiaen|Iglesia · Théodore Ballu, 1861–1867
+25|El Casino de Paris|Music-hall · Rue de Clichy
+26|Printemps|Gran almacén · 1865
+27|La Capilla Expiatoria|Capilla · Pierre Fontaine, 1816–1826
+28|La última casa de Balzac|Escritor · Rue Balzac y rue Berryer
+29|Guerlain, 68 Champs-Élysées|Perfume · Charles Mewès, 1914
+30|El palacete de la Païva|Cortesana · 25 avenue des Champs-Élysées
+31|El escándalo de La consagración de la primavera|Música · 15 avenue Montaigne, 29 de mayo de 1913
+32|La Llama de la Libertad|Monumento · Place Diana
+33|El Zuavo del Alma|Estatua · Georges Diebolt, 1856
+34|Un avión bajo el Arco|Monumento · Arco de Triunfo
+35|El Céramic Hôtel|Art Nouveau · 34 avenue de Wagram
+36|Salle Wagram|Salón de baile · Desde 1812
+37|En casa de Sarah Bernhardt|Estrella · Boulevard Pereire
+38|Museo Henner|Casa de artista · 43 avenue de Villiers
+39|Los lectores de Dumas|Monumento · Gustave Doré, 1883
+40|El general Dumas|Memoria · El tercer Dumas
+41|El castillo del banquero|Neorrenacimiento · Hôtel Gaillard
+42|El Majestic|Palacio · 19 avenue Kléber
+43|La casa de Marie-Laure de Noailles|Mecenas · 11 place des États-Unis
+44|La explanada de los Derechos Humanos|Mirador · Trocadéro
+45|Cementerio de Passy|Reposo de artistas · Desde 1820
+46|El escondite de Balzac|Casa de escritor · 47 rue Raynouard
+47|Puente de Bir-Hakeim|Puente · 1905, estrella del cine
+48|La avenida de la Emperatriz|Avenida · 1854
+49|La última casa de Debussy|Música · 24 square de l'Avenue-Foch
+50|La libélula de Guimard|Metro · Porte Dauphine, 1900
+51|El lago y el Chalet des Îles|Bois de Boulogne · Segundo Imperio
+52|El navío de Gehry|Arquitectura · Fondation Louis Vuitton, 2014
+53|Rue Lepic, Amélie y Van Gogh|Calle · Café des Deux Moulins
+54|El Moulin de la Galette|Baile · Renoir, 1876
+55|El hombre que atravesaba las paredes|Escultura · Jean Marais, 1989
+56|La Maison Rose|Restaurante · 2 rue de l'Abreuvoir
+57|El Lapin Agile y la viña|Cabaret · Rue des Saules
+58|El Sacré-Cœur|Basílica · 1875–1919
+59|El Bateau-Lavoir|Talleres · Place Émile-Goudeau
+60|El Muro de los Te quiero|Obra · Square Jehan-Rictus, 2000
+61|Puente Alejandro III|Puente · 1896–1900
+62|El obelisco de la Concordia|Plaza · Guillotina y faraón
+63|Bourse de Commerce|Museo · 1767 y 2021
+64|Las columnas y el cañón|Palais-Royal · Buren, 1986
+65|Colette en su ventana|Escritora · 9 rue de Beaujolais
+66|Galerie Vivienne|Pasaje cubierto · 1823
+67|La columna Vendôme|Monumento · Derribada en 1871
+68|Chopin, Chanel y Hemingway|Place Vendôme · Números 12 y 15
+69|La Madeleine|Iglesia · El adiós a Chopin
+70|Las rejas doradas|Herrería · Gabriel Davioud, 1861
+71|La pirámide|Capricho · Carmontelle, década de 1770
+72|El gigante de la rue de Chazelles|Taller Gaget-Gauthier · 1881–1884
+73|Cours la Reine|Paseo · María de Médici, 1616
+74|Churchill en marcha|Bronce · Jean Cardot, 1998
+75|Los jardines de Gilberte|Allée Marcel-Proust · Jardines de los Campos Elíseos
+76|La llegada del Tour de Francia|Avenida · Meta desde 1975
+77|Los cañones del Trocadéro|Fuente de Varsovia · Exposición de 1937
+78|El puente que querían volar|Puente de Jena · 1808–1814
+79|La torre que debía desaparecer|Torre Eiffel · 1889
+80|La Fiesta de la Federación|Campo de Marte · 14 de julio de 1790
+81|Victor Hugo, en su propia avenida|Última casa · 124 avenue Victor-Hugo
+82|El primer vuelo humano|Château de la Muette · 21 de noviembre de 1783
+83|El cuervo y el zorro|Jardin du Ranelagh · Salón de baile de 1774
+84|Impresión, sol naciente|Museo Marmottan Monet · Pintado en 1872
+85|La avenida de los pioneros|Avenue de la Grande-Armée · Belle Époque
+86|El puente de Perronet|Puente de Neuilly · 1772 y 1942
+87|Una tarde de domingo en la Grande Jatte|Georges Seurat · 1884–1886
+88|La torre nació en Levallois|Talleres Eiffel · 1887–1889
+89|Las orillas devueltas a los peatones|Rive Gauche · Sin coches desde 2013
+90|Las piedras de la Bastilla|Puente de la Concordia · 1787–1791
+91|Los caballos de Venecia|Arco del Carrusel · 1806–1808
+92|La pirámide y el número del diablo|Pirámide del Louvre · I. M. Pei, 1989
+93|Un ramo por la paz|Orangerie · Los Nenúfares de Monet, 1927
+94|La Gran Cascada|Dominio de Saint-Cloud · Siglo XVII
+95|El molino de la abadía|Molino de Longchamp · Abadía fundada en 1255
+96|El castillo de la apuesta|Bagatelle · 1777
+97|Cástor y Pólux|Jardin d'Acclimatation · Asedio de 1870
+98|La Isla de los Cisnes|Isla artificial · 1827
+99|La hermana pequeña de Nueva York|Estatua de la Libertad · 1889
+100|La fábrica convertida en jardín|Parque André-Citroën · 1992
+101|Bajo el puente Mirabeau|Puente Mirabeau · 1897 · Apollinaire, 1912
+102|La Casa redonda|Maison de la Radio · Henry Bernard, 1963
+103|El jardín de Shakespeare|Pré Catelan · 1953
+104|El hipódromo de los saltos|Hipódromo de Auteuil · 1873
+105|Los invernaderos de Auteuil|Jardín botánico · Jean-Camille Formigé, 1898
+106|Un aviador en la tierra batida|Estadio Roland-Garros · 1928
+107|Por las vías de la Petite Ceinture|Línea de Auteuil · 1854
+108|El puente de los candados|Pont des Arts · 1804
+109|El Pont Neuf y el Vert-Galant|Pont Neuf · 1578–1607
+110|La isla inventada|Île Saint-Louis · 1614–1664
+111|Los buquinistas|Muelles del Sena · Desde el siglo XVI
+112|El parque de los Muelles|Saint-Ouen · Abierto en 2013
+113|El mercado de pulgas de Saint-Ouen|Mercado de pulgas · Finales del siglo XIX
+114|La Maison du Peuple|Clichy · Beaudouin, Lods y Prouvé, 1939
+115|Verlaine y Breton|Cementerio de las Batignolles · 1833
+116|El parque del ferrocarril|Parque Martin-Luther-King · Desde 2007
+117|Les Deux Magots|Café literario · Saint-Germain-des-Prés
+118|El meridiano de Saint-Sulpice|Iglesia de Saint-Sulpice · Gnomon de 1743
+119|El palacio florentino|Palacio de Luxemburgo · 1615–1631
+120|La otra Libertad|Jardín de Luxemburgo · El modelo de Bartholdi
+121|El péndulo del Panteón|Panteón · Léon Foucault, 1851
+122|Las Arenas de Lutecia|Anfiteatro galorromano · Siglo I
+123|La dársena de Napoleón|Bassin de la Villette · 1808
+124|La Géode|Cine de cúpula · Adrien Fainsilber, 1985
+125|La nave del ganado|Grande Halle · 1867
+126|La Philharmonie|Sala de conciertos · Jean Nouvel, 2015
+127|La puerta del Rey Sol|Porte Saint-Denis · François Blondel, 1672
+128|Frente al Mont-Valérien|Orilla · Vista al memorial
+129|El castillo desaparecido|Terraza del castillo · Destruido en 1870
+130|El otro Trocadéro|Jardín del Trocadéro · Vista sobre París
+131|El puerto del Arsenal|Bassin de l'Arsenal · Puerto deportivo desde 1983
+132|El ministerio que cruza el muelle|Ministerio de Finanzas · Chemetov y Huidobro, 1989
+133|Las bodegas de Bercy|Cour Saint-Émilion · Almacenes del siglo XIX
+134|Cuatro libros abiertos|BnF François-Mitterrand · Dominique Perrault, 1996
+135|El museo al aire libre|Jardín Tino-Rossi · Desde 1980
+136|Cementerio de Montparnasse|Cementerio · 1824
+137|El mojón del meridiano|Parque Montsouris · Alphand, 1878
+138|Una ciudad del mundo|Cité internationale universitaire · 1925
+139|El parque de Brassens|Parque Georges-Brassens · 1985
+140|La Petite Ceinture del distrito 15|Antiguo ferrocarril · Paseo desde 2013
+141|La ópera del Bicentenario|Ópera Bastilla · Carlos Ott, 1989
+142|El jardín sobre el viaducto|Coulée verte René-Dumont · 1993
+143|Agua con gas|Jardín de Reuilly · Fuente de 2010
+144|El palacio de 1931|Palais de la Porte Dorée · Albert Laprade, 1931
+145|El lago de la Pata de Palo|Lago Daumesnil · Segundo Imperio
+146|Los Archivos del Planeta|Museo y jardines Albert-Kahn · Boulogne
+147|La isla Renault|Île Seguin · Fábrica 1929–1992
+148|La vela que sigue al sol|La Seine Musicale · Shigeru Ban, 2017
+149|La Torre de las Figuras|Île Saint-Germain · Jean Dubuffet, 1988
+150|El muro verde del Quai Branly|Jardín vertical · Patrick Blanc, 2004
+151|El portal de la avenue Rapp|Art Nouveau · Jules Lavirotte, 1901
+152|La Escuela Militar|Arquitectura · Ange-Jacques Gabriel, 1751
+153|La cúpula de los Inválidos|Capilla real · Jules Hardouin-Mansart, 1677
+154|La Pagode|Capricho japonés · Alexandre Marcel, 1896
+155|Rodin en el Hôtel Biron|Palacete · Siglo XVIII
+156|El Grand Palais|Exposición Universal · 1900
+157|El Palais de Tokyo|Exposición Internacional · 1937
+158|Las loretas|Iglesia · Louis-Hippolyte Lebas, 1836
+159|Hôtel Drouot|Casa de subastas · 1852
+160|Le Grand Rex|Cine Art Déco · Auguste Bluysen y John Eberson, 1932
+161|El avión de las Galerías Lafayette|Hazaña · Jules Védrines, 1919
+162|La Samaritaine|Gran almacén · Frantz Jourdain, 1910
+163|La torre Saint-Jacques|Campanario gótico · 1509–1523
+164|La fuente Stravinsky|Escultura · Tinguely y Niki de Saint Phalle, 1983
+165|Saint-Eustache|Iglesia · 1532–1640
+166|La columna de Catalina de Médici|Bourse de Commerce · 1574 y 2021
+167|La Casa de Molière|Teatro · Comédie-Française, 1680
+168|Le Louxor|Cine neoegipcio · Henri Zipcy, 1921
+169|La Rotonda de la Villette|Barrera de peaje · Claude-Nicolas Ledoux
+170|Los Buttes-Chaumont|Parque · Adolphe Alphand, 1867
+171|El Hôtel du Nord|Cine · Marcel Carné, 1938
+172|El canal se vuelve subterráneo|Canal · Napoleón I, 1802
+173|El lago de la Ópera|Teatro de la ópera · Charles Garnier, 1875
+174|La Ruche|Colonia de artistas · Alfred Boucher, 1902
+175|Pasteur en su casa|Instituto Pasteur · 1888
+176|El taller de Bourdelle|Museo de artista · 1885–1929
+177|La torre Montparnasse|Rascacielos · 1973
+178|El Balzac de Rodin|Escultura · Auguste Rodin, 1898
+179|La Closerie des Lilas|Café · 1847
+180|La capilla del príncipe|Capilla · Pierre-François Fontaine, 1843
+181|El pabellón indio|Exposición Universal · 1878
+182|El Grande Arche|Arquitectura · Johan Otto von Spreckelsen, 1989
+183|El CNIT|Arquitectura · Camelot, de Mailly, Zehrfuss, 1958
+184|La Defensa de París|Estatua · Louis-Ernest Barrias, 1883
+185|Castel Béranger|Art Nouveau · Hector Guimard, 1898
+186|Villa La Roche|Arquitectura moderna · Le Corbusier y Pierre Jeanneret, 1925
+187|La piscina Molitor|Art Déco · Lucien Pollet, 1929
+188|Le Corbusier en su casa|Immeuble Molitor · 1934
+189|El Parc des Princes|Estadio · Roger Taillibert, 1972
+190|El ayuntamiento de Tony Garnier|Art Déco · Tony Garnier, 1934
+191|La plaza de Grève|Plaza · Edad Media
+192|Place des Vosges|Plaza real · 1612
+193|El Hôtel de Lauzun|Palacete · 1656
+194|La Cinémathèque|Arquitectura · Frank Gehry, 1994
+195|La pasarela Simone-de-Beauvoir|Puente · Dietmar Feichtinger, 2006
+196|La jirafa del rey|Casa de fieras · Jardin des Plantes
+197|El Instituto del Mundo Árabe|Arquitectura · Jean Nouvel y Architecture-Studio, 1987
+198|Notre-Dame y el punto cero|Catedral · 1163–2024
+199|La fuente de los Médici|Fuente · h. 1630
+200|La estación de Orsay|Estación · Victor Laloux, 1900
+201|La Arena de La Chapelle|Arena olímpica · SCAU y NP2F, 2024
+202|El Centro Acuático Olímpico|Sede olímpica · 2024
+203|El Stade de France|Estadio · 1998
+204|La basílica de los reyes|Basílica · Abad Suger, 1144
+205|El canal Saint-Denis|Canal · 1821
+206|La columna de Julio|Monumento · 1840
+207|El faubourg de los ebanistas|Artesanía · Desde el siglo XV
+208|El Triunfo de la República|Escultura · Aimé-Jules Dalou, 1899
+209|La torre del homenaje de Vincennes|Castillo real · 1370
+210|Le Train Bleu|Restaurante de estación · 1900
+211|La boda de Picasso|Catedral ortodoxa · 1861
+212|Salle Pleyel|Sala de conciertos · 1927
+213|Saint-Philippe-du-Roule|Iglesia · Jean-François Chalgrin, 1774–1784
+214|El Elíseo antes de los presidentes|Palacio presidencial · 1718–1722
+215|El Museo d'Ennery|Museo · Colección de Clémence d'Ennery, 1908
+216|El Palais d'Iéna|Arquitectura · Auguste Perret, 1939
+217|El Museo Guimet|Museo Nacional de Artes Asiáticas · 1889
+218|El Palais Galliera|Palacio · Léon Ginain, 1878–1894
+219|La casa de Yves Saint Laurent|Museo · Casa de costura 1974–2002
+220|Deyrolle|Naturalista · Desde 1831
+221|Le Bon Marché|Gran almacén · Rue de Sèvres
+222|El Lutetia|Palacio-hotel · 1910
+223|Rue Gaston-Gallimard|Editorial · Aquí desde 1929
+224|La Casa de la Moneda de París|Ceca · Jacques-Denis Antoine, 1771–1775
+225|El Institut de France|Colegio de las Cuatro Naciones · Louis Le Vau
+226|El Folies Bergère|Music-hall · 1869
+227|El Museo Grévin|Museo de cera · 1882
+228|Bouillon Chartier|Bouillon · 1896
+229|El Jardin d'Acclimatation|Parque · Napoleón III, 1860
+230|La Folie Saint-James|Capricho · François-Joseph Bélanger, 1777
+231|Cementerio estadounidense de Suresnes|Cementerio militar · Mont-Valérien
+232|Hospital Saint-Louis|Hospital · Enrique IV, h. 1607
+233|La leyenda de Piaf|Placa · 72 rue de Belleville
+234|Père-Lachaise|Cementerio · 1804
+235|Atelier des Lumières|Arte digital · Antigua fundición, 1835
+236|El Cirque d'Hiver|Circo · Jacques Hittorff, 1852
+237|El Museo de Cluny|Museo Nacional de la Edad Media
+238|La cúpula del Val-de-Grâce|Iglesia · François Mansart, 1645
+239|La Gran Mezquita|Mezquita · 1926
+240|La Salpêtrière|Hospital · Luis XIV, 1656
+241|Los Gobelinos|Manufactura real · 1667
+242|Cementerio de Levallois|Cementerio · Rue Baudin
+243|El cementerio de perros|Cementerio de animales · 1899
+244|Los talleres Vuitton|Talleres · Desde 1859
+245|El castillo de Asnières|Castillo · Jacques Hardouin-Mansart de Sagonne, 1750–1752
+246|Estadio olímpico de Colombes|Estadio · Juegos Olímpicos de 1924
+247|La Coupole|Brasserie · 1927
+248|El león de Denfert|Escultura · Auguste Bartholdi
+249|La piscina de la Butte-aux-Cailles|Piscina · Louis Bonnier, 1924
+250|Bicêtre y la guillotina|Hospital · Siglo XVII
+251|El acueducto de Arcueil|Acueducto · 1613–1623 y década de 1860

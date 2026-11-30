@@ -174,12 +174,14 @@ button{font-family:inherit;cursor:pointer}
 
 <div style="position: absolute; left: 24px; right: 24px; top: 56px; display: flex; justify-content: space-between; align-items: center">
 <span style="font-family: 'Bodoni Moda', serif; font-size: 15px; letter-spacing: 2px; white-space: nowrap; text-transform: uppercase; color: #F4EFE6; text-shadow: 0 1px 6px rgba(0,0,0,0.4)">Mayflower Opéra</span>
-<div style="display: flex; gap: 2px; background: rgba(20,18,16,0.55); border-radius: 999px; padding: 3px">
-<button type="button" onClick="{{setFr}}" aria-label="Français" style="border: none; border-radius: 999px; padding: 7px 7px; font-size: 12px; white-space: nowrap; font-weight: 700; background: {{fr.bg}}; color: {{fr.fgDark}}">FR</button>
-<button type="button" onClick="{{setEn}}" aria-label="English" style="border: none; border-radius: 999px; padding: 7px 7px; font-size: 12px; white-space: nowrap; font-weight: 700; background: {{en.bg}}; color: {{en.fgDark}}">EN</button>
-<button type="button" onClick="{{setZh}}" aria-label="中文" style="border: none; border-radius: 999px; padding: 7px 7px; font-size: 12px; white-space: nowrap; font-weight: 700; background: {{zh.bg}}; color: {{zh.fgDark}}">中文</button>
-<button type="button" onClick="{{setAr}}" aria-label="العربية" style="border: none; border-radius: 999px; padding: 7px 7px; font-size: 12px; white-space: nowrap; font-weight: 700; background: {{ar.bg}}; color: {{ar.fgDark}}">عربي</button>
-<button type="button" onClick="{{setRu}}" aria-label="Русский" style="border: none; border-radius: 999px; padding: 7px 7px; font-size: 12px; white-space: nowrap; font-weight: 700; background: {{ru.bg}}; color: {{ru.fgDark}}">RU</button>
+<div style="position: relative; flex: none">
+<button type="button" onClick="{{langToggle}}" aria-haspopup="listbox" aria-expanded="{{langOpenStr}}" aria-label="{{langAria}}" style="height: 38px; padding: 0 12px 0 10px; border-radius: 999px; background: rgba(20,18,16,0.55); border: none; color: #F4EFE6; font-size: 13px; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A66B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>{{langName}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{langToggle}}" style="position: fixed; inset: 0; z-index: 60"></div>
+<div role="listbox" aria-label="{{langAria}}" style="position: absolute; top: 44px; inset-inline-end: 0; z-index: 61; min-width: 170px; padding: 6px; border-radius: 16px; background: #1C1916; box-shadow: 0 12px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{langList}}" as="g" hint-placeholder-count="7"><button type="button" role="option" aria-selected="{{g.on}}" onClick="{{g.pick}}" lang="{{g.code}}" style="height: 42px; padding: 0 14px; border: none; border-radius: 10px; background: {{g.bg}}; color: {{g.fg}}; font-size: 15px; font-weight: 600; text-align: start; white-space: nowrap">{{g.label}}</button></sc-for>
+</div>
+</sc-if>
 </div>
 </div>
 
@@ -252,19 +254,19 @@ button{font-family:inherit;cursor:pointer}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
 <button type="button" onClick="{{pickWalk}}" style="height: 150px; border-radius: 22px; border: 1.5px solid {{mWalk.border}}; background: {{mWalk.bg}}; color: {{mWalk.fg}}; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 18px; text-align: left">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"></circle><path d="M12 8l-1.5 6 3 3v4.5"></path><path d="M10.5 14l-2.5 7.5"></path><path d="M11.5 9.5l-3.5 2v3"></path><path d="M12 9l3 3h3"></path></svg>
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.walk}}</span><span style="font-size: 13px; opacity: 0.8">15 min – 10 km</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.walk}}</span><span style="font-size: 13px; opacity: 0.8">{{mSub.walk}}</span></span>
 </button>
 <button type="button" onClick="{{pickRun}}" style="height: 150px; border-radius: 22px; border: 1.5px solid {{mRun.border}}; background: {{mRun.bg}}; color: {{mRun.fg}}; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 18px; text-align: left">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4" r="1.8"></circle><path d="M13 8l-2 5 3.5 2.5-1.5 5.5"></path><path d="M11 13l-4 1-2 3"></path><path d="M13 8l-4 1-2 3"></path><path d="M13.5 9l2.5 3 3.5-.5"></path></svg>
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.run}}</span><span style="font-size: 13px; opacity: 0.8">5 – 25 km</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.run}}</span><span style="font-size: 13px; opacity: 0.8">{{mSub.run}}</span></span>
 </button>
 <button type="button" onClick="{{pickBike}}" style="height: 150px; border-radius: 22px; border: 1.5px solid {{mBike.border}}; background: {{mBike.bg}}; color: {{mBike.fg}}; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 18px; text-align: left">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"></circle><circle cx="18.5" cy="16.5" r="3.5"></circle><path d="M5.5 16.5l4-8h6l3 8"></path><path d="M9.5 8.5l3 8h-7"></path><path d="M14 5.5h3"></path></svg>
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.bike}}</span><span style="font-size: 13px; opacity: 0.8">10 – 25 km</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.bike}}</span><span style="font-size: 13px; opacity: 0.8">{{mSub.bike}}</span></span>
 </button>
 <button type="button" onClick="{{pickScoot}}" style="height: 150px; border-radius: 22px; border: 1.5px solid {{mScoot.border}}; background: {{mScoot.bg}}; color: {{mScoot.fg}}; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 18px; text-align: left">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="2.5"></circle><circle cx="18.5" cy="17.5" r="2.5"></circle><path d="M3 14.5c1.5-3 4.5-4 7.5-4H14l2.5 7h-8"></path><path d="M8 7.5h4"></path><path d="M14 4.5h2.5l2 13"></path></svg>
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.scoot}}</span><span style="font-size: 13px; opacity: 0.8">6 – 24 km</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">{{t.scoot}}</span><span style="font-size: 13px; opacity: 0.8">{{mSub.scoot}}</span></span>
 </button>
 </div>
 <div style="flex-grow: 1"></div>
@@ -492,12 +494,14 @@ button{font-family:inherit;cursor:pointer}
 <button type="button" onClick="{{goLoop}}" aria-label="{{t.backMap}}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #5E7A69; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4EFE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
 </button>
-<div style="display: flex; gap: 4px; border: 1px solid #5E7A69; border-radius: 999px; padding: 3px">
-<button type="button" onClick="{{setFr}}" aria-label="Français" style="border: none; border-radius: 999px; padding: 6px 7px; font-size: 12px; white-space: nowrap; font-weight: 600; background: {{fr.bgLight}}; color: {{fr.fgLight}}">FR</button>
-<button type="button" onClick="{{setEn}}" aria-label="English" style="border: none; border-radius: 999px; padding: 6px 7px; font-size: 12px; white-space: nowrap; font-weight: 600; background: {{en.bgLight}}; color: {{en.fgLight}}">EN</button>
-<button type="button" onClick="{{setZh}}" aria-label="中文" style="border: none; border-radius: 999px; padding: 6px 7px; font-size: 12px; white-space: nowrap; font-weight: 600; background: {{zh.bgLight}}; color: {{zh.fgLight}}">中文</button>
-<button type="button" onClick="{{setAr}}" aria-label="العربية" style="border: none; border-radius: 999px; padding: 6px 7px; font-size: 12px; white-space: nowrap; font-weight: 600; background: {{ar.bgLight}}; color: {{ar.fgLight}}">عربي</button>
-<button type="button" onClick="{{setRu}}" aria-label="Русский" style="border: none; border-radius: 999px; padding: 6px 7px; font-size: 12px; white-space: nowrap; font-weight: 600; background: {{ru.bgLight}}; color: {{ru.fgLight}}">RU</button>
+<div style="position: relative; flex: none">
+<button type="button" onClick="{{langToggle}}" aria-haspopup="listbox" aria-expanded="{{langOpenStr}}" aria-label="{{langAria}}" style="height: 38px; padding: 0 12px 0 10px; border-radius: 999px; background: transparent; border: 1px solid #5E7A69; color: #F4EFE6; font-size: 13px; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A66B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>{{langName}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{langToggle}}" style="position: fixed; inset: 0; z-index: 60"></div>
+<div role="listbox" aria-label="{{langAria}}" style="position: absolute; top: 44px; inset-inline-end: 0; z-index: 61; min-width: 170px; padding: 6px; border-radius: 16px; background: #1C1916; box-shadow: 0 12px 32px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{langList}}" as="g" hint-placeholder-count="7"><button type="button" role="option" aria-selected="{{g.on}}" onClick="{{g.pick}}" lang="{{g.code}}" style="height: 42px; padding: 0 14px; border: none; border-radius: 10px; background: {{g.bg}}; color: {{g.fg}}; font-size: 15px; font-weight: 600; text-align: start; white-space: nowrap">{{g.label}}</button></sc-for>
+</div>
+</sc-if>
 </div>
 </div>
 <span style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #E3CC9F; font-weight: 600">{{story.n}} / {{total}} · {{story.kind}}</span>
@@ -767,7 +771,7 @@ class Component extends DCLogic {
     } catch (e) { manual(); }
   }
   speakText(text) {
-    var self = this, st = this.state, fr = st.lang !== 'en', LGC = { fr: ['fr', 'fr-FR'], en: ['en', 'en-GB'], zh: ['zh', 'zh-CN'], ar: ['ar', 'ar-SA'], ru: ['ru', 'ru-RU'] }[st.lang || 'fr'] || ['fr', 'fr-FR'];
+    var self = this, st = this.state, fr = st.lang !== 'en', LGC = { fr: ['fr', 'fr-FR'], en: ['en', 'en-GB'], zh: ['zh', 'zh-CN'], ar: ['ar', 'ar-SA'], ru: ['ru', 'ru-RU'], es: ['es', 'es-ES'], de: ['de', 'de-DE'] }[st.lang || 'fr'] || ['fr', 'fr-FR'];
     var VC = { butler: { rate: 0.92, pitch: 0.7, g: 'm' }, titi: { rate: 1.1, pitch: 1.15, g: 'm' }, diva: { rate: 0.9, pitch: 1.35, g: 'f' } }[st.voice || 'butler'];
     try {
       var ss = window.speechSynthesis; if (!ss) return;
@@ -858,15 +862,18 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state;
     var self = this;
-    var fr = s.lang === 'fr', LG = s.lang || 'fr', I18 = (!fr && LG !== 'en' && window.MF_I18N) ? window.MF_I18N[LG] : null, DC = (fr || LG === 'ru') ? ',' : '.';
+    var fr = s.lang === 'fr', LG = s.lang || 'fr', I18 = (!fr && LG !== 'en' && window.MF_I18N) ? window.MF_I18N[LG] : null, DC = (fr || LG === 'ru' || LG === 'es' || LG === 'de') ? ',' : '.';
     try { document.documentElement.lang = LG; document.documentElement.dir = LG === 'ar' ? 'rtl' : 'ltr'; } catch (e) {}
-    var RD = ({fr:'À lire · ',en:'Read · ',zh:'阅读 · ',ar:'للقراءة · ',ru:'Читать · '})[s.lang||'fr'] || 'Read · ';
+    var UKM = ({ zh: ' 公里', ar: ' كم', ru: ' км' })[LG] || ' km', UM = ({ zh: ' 米', ar: ' م', ru: ' м' })[LG] || ' m';
+    var LANGS = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['zh', '中文'], ['ar', 'العربية'], ['ru', 'Русский']];
+    var RD = ({fr:'À lire · ',en:'Read · ',es:'Leer · ',de:'Lesen · ',zh:'阅读 · ',ar:'للقراءة · ',ru:'Читать · '})[s.lang||'fr'] || 'Read · ';
     var hasAudio = false; // audio not offered for now (Baptiste, 2026-11-26)
     function durOf(txt) {
       var w = LG === 'zh' ? String(txt || '').replace(/\s/g, '').length * 0.58 : String(txt || '').split(/\s+/).filter(Boolean).length;
       var rate = { butler: 0.92, titi: 1.1, diva: 0.9 }[s.voice || 'butler'] || 1;
       var sec = Math.max(5, Math.round(w / (2.6 * rate) / 5) * 5);
-      return sec < 60 ? sec + ' s' : Math.floor(sec / 60) + ' min' + (sec % 60 ? ' ' + (sec % 60 < 10 ? '0' : '') + (sec % 60) : '');
+      var US = ({ zh: [' 秒', ' 分 '], ar: [' ث', ' د '], ru: [' с', ' мин '] })[LG] || [' s', ' min '];
+      return sec < 60 ? sec + US[0] : Math.floor(sec / 60) + US[1].replace(/ $/, '') + (sec % 60 ? US[1].slice(-1) + (sec % 60 < 10 ? '0' : '') + (sec % 60) : '');
     }
     var T = {
       fr: {
@@ -927,6 +934,16 @@ class Component extends DCLogic {
       ? { chooseLoop: 'Choisissez votre balade en scooter', startWalk: 'Démarrer la balade en scooter', mapAltPre: "Boucle en scooter depuis l'hôtel : ", navDoneText: "Balade terminée. Merci d'avoir roulé avec nous !" }
       : { chooseLoop: 'Choose your scooter ride', startWalk: 'Start the ride', mapAltPre: 'Scooter loop from the hotel: ', navDoneText: 'Ride complete. Thank you for riding with us!' });
     if (I18 && I18.modes && I18.modes[s.mode]) t = Object.assign({}, t, I18.modes[s.mode]);
+    function NW(n, k) {
+      var F = { ru: { stories: ['история', 'истории', 'историй'], steps: ['остановка', 'остановки', 'остановок'], routes: ['маршрут', 'маршрута', 'маршрутов'] },
+                ar: { stories: ['حكاية', 'حكايتان', 'حكايات', 'حكاية'], steps: ['محطة', 'محطتان', 'محطات', 'محطة'], routes: ['جولة', 'جولتان', 'جولات', 'جولة'] } }[LG];
+      if (F) { var f = F[k], m10 = n % 10, m100 = n % 100;
+        if (LG === 'ru') return n + ' ' + (m10 === 1 && m100 !== 11 ? f[0] : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? f[1] : f[2]);
+        if (n === 2) return f[1]; return n + ' ' + (n === 1 ? f[0] : (n >= 3 && n <= 10) ? f[2] : f[3]); }
+      var one = { stories: fr ? 'histoire' : (t.story1 || 'story'), steps: fr ? 'étape' : (t.step1s || 'stop'), routes: t.catOne }[k];
+      var many = { stories: t.stories, steps: t.steps, routes: t.catMany }[k];
+      return n + ' ' + (n > 1 ? many : one);
+    }
     var MODES = {
       walk: { label: t.walk, kmh: 4, km: [1, 1.3, 2, 3, 4, 5, 8, 10] },
       run: { label: t.run, kmh: 10, km: [5, 8, 10, 12, 15, 18, 20, 22, 25] },
@@ -1119,7 +1136,7 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
       l.autoLvl = true;
     }
     [LOOPS, WALKS, BIKES, RUNS, SCOOTS].forEach(function (a) { a.forEach(cap4); });
-    var QL = {"zh": {"short": "周边推荐", "link": "酒店周边推荐", "kicker": "酒店附近", "title": "酒店周边推荐", "close": "关闭", "hint": "点击地址即可开始步行导航。时间为从酒店出发的估计时间。", "min": "分钟步行", "cats": ["餐厅", "快餐小吃", "面包店与甜品店", "奶酪店", "咖啡馆与酒吧"], "items": {"Kokoya": ["日本料理", "日本料理。"], "Bidoche": ["肉类 · 肉铺", "肉铺兼肉类餐厅。"], "Breizh Café": ["布列塔尼可丽饼", "布列塔尼甜可丽饼与咸荞麦饼。"], "Fagot": ["葡萄酒吧 · 小盘菜", "藏在廊街里的酒窖，提供小盘菜。"], "Buzkashi": ["阿富汗菜", "阿富汗料理。"], "Tonton des Dames": ["肉类 · 三明治", "肉类与三明治，可堂食或外带。"], "Les Frères des Batignolles": ["烤肉卷", "传统风味烤肉卷。"], "Evi Evane": ["希腊菜", "希腊熟食：皮塔饼和烤肉串。"], "Bacillus": ["面包店 · 甜品店", "面包甜品店。"], "Maison Marques": ["面包店", "莱维街上的面包店。"], "Pleincœur": ["甜品店", "马克西姆·弗雷德里克的甜品店。"], "Aux Merveilleux de Fred": ["甜品店", "“奇妙蛋糕”：蛋白霜配鲜奶油。"], "Boulangerie Baptiste": ["面包店 · 甜品店", "若埃尔·德菲夫，法国最佳手工艺者。"], "Fromagerie Lyre": ["奶酪店", "精心熟成的奶酪。"], "La Crèmerie du 17ème": ["奶酪店 · 简餐", "设有几张餐桌的奶酪店。"], "L’Atelier Rome": ["咖啡馆 · 小酒馆", "离酒店仅几步之遥的咖啡馆。"], "L’Atelier des Batignolles": ["咖啡馆 · 小酒馆", "带露天座位的咖啡小酒馆。"], "Le Cyrano": ["小酒馆 · 酒吧", "从早到晚营业的小酒馆。"], "Les Caves Populaires": ["葡萄酒吧", "街坊葡萄酒吧。"], "Le Dôme": ["咖啡馆 · 小酒馆", "街坊咖啡馆。"]}}, "ar": {"short": "عناوين", "link": "عناويننا في الحي", "kicker": "حول فندقكم", "title": "عناويننا في الحي", "close": "إغلاق", "hint": "المسوا عنوانًا لبدء الإرشاد سيرًا على الأقدام. الأوقات تقديرية انطلاقًا من الفندق.", "min": "دقائق سيرًا", "cats": ["مطاعم", "وجبات سريعة", "مخابز وحلويات", "محلات الأجبان", "مقاهٍ وحانات"], "items": {"Kokoya": ["ياباني", "مطبخ ياباني."], "Bidoche": ["لحوم · ملحمة", "ملحمة ومطعم لحوم."], "Breizh Café": ["كريب بريتاني", "كريب وغاليت على الطريقة البريتانية."], "Fagot": ["حانة نبيذ · أطباق صغيرة", "حانة نبيذ وأطباق صغيرة داخل ممر مسقوف."], "Buzkashi": ["أفغاني", "مطبخ أفغاني."], "Tonton des Dames": ["لحوم · سندويشات", "لحوم وسندويشات، في المكان أو للأخذ."], "Les Frères des Batignolles": ["كباب", "كباب على الطريقة التقليدية."], "Evi Evane": ["يوناني", "مأكولات يونانية: خبز البيتا والسوفلاكي."], "Bacillus": ["مخبز · حلويات", "مخبز ومحل حلويات."], "Maison Marques": ["مخبز", "مخبز في شارع ليفي."], "Pleincœur": ["حلويات", "محل حلويات ماكسيم فريديريك."], "Aux Merveilleux de Fred": ["حلويات", "حلوى «المرفيّو»: ميرينغ وكريمة مخفوقة."], "Boulangerie Baptiste": ["مخبز · حلويات", "جويل ديفيف، حائز لقب أفضل حِرفي في فرنسا."], "Fromagerie Lyre": ["محل أجبان", "أجبان معتّقة."], "La Crèmerie du 17ème": ["محل أجبان · وجبات خفيفة", "محل أجبان مع بعض الطاولات."], "L’Atelier Rome": ["مقهى · براسري", "مقهى وبراسري على بعد خطوات من الفندق."], "L’Atelier des Batignolles": ["مقهى · بيسترو", "مقهى وبيسترو مع شرفة خارجية."], "Le Cyrano": ["بيسترو · حانة", "بيسترو مفتوح من الصباح حتى وقت متأخر."], "Les Caves Populaires": ["حانة نبيذ", "حانة نبيذ في الحي."], "Le Dôme": ["مقهى · براسري", "مقهى وبراسري في الحي."]}}, "ru": {"short": "Адреса", "link": "Наши адреса в квартале", "kicker": "Рядом с отелем", "title": "Наши адреса в квартале", "close": "Закрыть", "hint": "Нажмите на адрес, чтобы построить пеший маршрут. Время указано примерно, от отеля.", "min": "мин пешком", "cats": ["Рестораны", "Быстрый перекус", "Пекарни и кондитерские", "Сырные лавки", "Кафе и бары"], "items": {"Kokoya": ["Японская кухня", "Японская кухня."], "Bidoche": ["Мясо · Мясная лавка", "Мясная лавка и мясной ресторан."], "Breizh Café": ["Бретонская блинная", "Бретонские блины и гречневые галеты."], "Fagot": ["Винный бар · Закуски", "Винный погреб и небольшие тарелки в крытом пассаже."], "Buzkashi": ["Афганская кухня", "Афганская кухня."], "Tonton des Dames": ["Мясо · Сэндвичи", "Мясо и сэндвичи, на месте или с собой."], "Les Frères des Batignolles": ["Кебаб", "Кебаб по-старинному."], "Evi Evane": ["Греческая кухня", "Греческая кулинария: пита и сувлаки."], "Bacillus": ["Пекарня · Кондитерская", "Пекарня-кондитерская."], "Maison Marques": ["Пекарня", "Пекарня на улице Леви."], "Pleincœur": ["Кондитерская", "Кондитерская Максима Фредерика."], "Aux Merveilleux de Fred": ["Кондитерская", "Пирожные «мервейё»: безе и взбитые сливки."], "Boulangerie Baptiste": ["Пекарня · Кондитерская", "Жоэль Дефив, «Лучший мастер Франции»."], "Fromagerie Lyre": ["Сырная лавка", "Выдержанные сыры."], "La Crèmerie du 17ème": ["Сырная лавка · Лёгкие блюда", "Сырная лавка с несколькими столиками."], "L’Atelier Rome": ["Кафе · Брассри", "Кафе-брассри в двух шагах от отеля."], "L’Atelier des Batignolles": ["Кафе · Бистро", "Кафе-бистро с террасой."], "Le Cyrano": ["Бистро · Бар", "Бистро, открытое с утра до позднего вечера."], "Les Caves Populaires": ["Винный бар", "Соседский винный бар."], "Le Dôme": ["Кафе · Брассри", "Соседское кафе-брассри."]}}};
+    var QL = {"zh": {"short": "周边推荐", "link": "酒店周边推荐", "kicker": "酒店附近", "title": "酒店周边推荐", "close": "关闭", "hint": "点击地址即可开始步行导航。时间为从酒店出发的估计时间。", "min": "分钟步行", "cats": ["餐厅", "快餐小吃", "面包店与甜品店", "奶酪店", "咖啡馆与酒吧"], "items": {"Kokoya": ["日本料理", "日本料理。"], "Bidoche": ["肉类 · 肉铺", "肉铺兼肉类餐厅。"], "Breizh Café": ["布列塔尼可丽饼", "布列塔尼甜可丽饼与咸荞麦饼。"], "Fagot": ["葡萄酒吧 · 小盘菜", "藏在廊街里的酒窖，提供小盘菜。"], "Buzkashi": ["阿富汗菜", "阿富汗料理。"], "Tonton des Dames": ["肉类 · 三明治", "肉类与三明治，可堂食或外带。"], "Les Frères des Batignolles": ["烤肉卷", "传统风味烤肉卷。"], "Evi Evane": ["希腊菜", "希腊熟食：皮塔饼和烤肉串。"], "Bacillus": ["面包店 · 甜品店", "面包甜品店。"], "Maison Marques": ["面包店", "莱维街上的面包店。"], "Pleincœur": ["甜品店", "马克西姆·弗雷德里克的甜品店。"], "Aux Merveilleux de Fred": ["甜品店", "“奇妙蛋糕”：蛋白霜配鲜奶油。"], "Boulangerie Baptiste": ["面包店 · 甜品店", "若埃尔·德菲夫，法国最佳手工艺者。"], "Fromagerie Lyre": ["奶酪店", "精心熟成的奶酪。"], "La Crèmerie du 17ème": ["奶酪店 · 简餐", "设有几张餐桌的奶酪店。"], "L’Atelier Rome": ["咖啡馆 · 小酒馆", "离酒店仅几步之遥的咖啡馆。"], "L’Atelier des Batignolles": ["咖啡馆 · 小酒馆", "带露天座位的咖啡小酒馆。"], "Le Cyrano": ["小酒馆 · 酒吧", "从早到晚营业的小酒馆。"], "Les Caves Populaires": ["葡萄酒吧", "街坊葡萄酒吧。"], "Le Dôme": ["咖啡馆 · 小酒馆", "街坊咖啡馆。"]}}, "ar": {"short": "عناوين", "link": "عناويننا في الحي", "kicker": "حول فندقكم", "title": "عناويننا في الحي", "close": "إغلاق", "hint": "المسوا عنوانًا لبدء الإرشاد سيرًا على الأقدام. الأوقات تقديرية انطلاقًا من الفندق.", "min": "دقائق سيرًا", "cats": ["مطاعم", "وجبات سريعة", "مخابز وحلويات", "محلات الأجبان", "مقاهٍ وحانات"], "items": {"Kokoya": ["ياباني", "مطبخ ياباني."], "Bidoche": ["لحوم · ملحمة", "ملحمة ومطعم لحوم."], "Breizh Café": ["كريب بريتاني", "كريب وغاليت على الطريقة البريتانية."], "Fagot": ["حانة نبيذ · أطباق صغيرة", "حانة نبيذ وأطباق صغيرة داخل ممر مسقوف."], "Buzkashi": ["أفغاني", "مطبخ أفغاني."], "Tonton des Dames": ["لحوم · سندويشات", "لحوم وسندويشات، في المكان أو للأخذ."], "Les Frères des Batignolles": ["كباب", "كباب على الطريقة التقليدية."], "Evi Evane": ["يوناني", "مأكولات يونانية: خبز البيتا والسوفلاكي."], "Bacillus": ["مخبز · حلويات", "مخبز ومحل حلويات."], "Maison Marques": ["مخبز", "مخبز في شارع ليفي."], "Pleincœur": ["حلويات", "محل حلويات ماكسيم فريديريك."], "Aux Merveilleux de Fred": ["حلويات", "حلوى «المرفيّو»: ميرينغ وكريمة مخفوقة."], "Boulangerie Baptiste": ["مخبز · حلويات", "جويل ديفيف، حائز لقب أفضل حِرفي في فرنسا."], "Fromagerie Lyre": ["محل أجبان", "أجبان معتّقة."], "La Crèmerie du 17ème": ["محل أجبان · وجبات خفيفة", "محل أجبان مع بعض الطاولات."], "L’Atelier Rome": ["مقهى · براسري", "مقهى وبراسري على بعد خطوات من الفندق."], "L’Atelier des Batignolles": ["مقهى · بيسترو", "مقهى وبيسترو مع شرفة خارجية."], "Le Cyrano": ["بيسترو · حانة", "بيسترو مفتوح من الصباح حتى وقت متأخر."], "Les Caves Populaires": ["حانة نبيذ", "حانة نبيذ في الحي."], "Le Dôme": ["مقهى · براسري", "مقهى وبراسري في الحي."]}}, "ru": {"short": "Адреса", "link": "Наши адреса в квартале", "kicker": "Рядом с отелем", "title": "Наши адреса в квартале", "close": "Закрыть", "hint": "Нажмите на адрес, чтобы построить пеший маршрут. Время указано примерно, от отеля.", "min": "мин пешком", "cats": ["Рестораны", "Быстрый перекус", "Пекарни и кондитерские", "Сырные лавки", "Кафе и бары"], "items": {"Kokoya": ["Японская кухня", "Японская кухня."], "Bidoche": ["Мясо · Мясная лавка", "Мясная лавка и мясной ресторан."], "Breizh Café": ["Бретонская блинная", "Бретонские блины и гречневые галеты."], "Fagot": ["Винный бар · Закуски", "Винный погреб и небольшие тарелки в крытом пассаже."], "Buzkashi": ["Афганская кухня", "Афганская кухня."], "Tonton des Dames": ["Мясо · Сэндвичи", "Мясо и сэндвичи, на месте или с собой."], "Les Frères des Batignolles": ["Кебаб", "Кебаб по-старинному."], "Evi Evane": ["Греческая кухня", "Греческая кулинария: пита и сувлаки."], "Bacillus": ["Пекарня · Кондитерская", "Пекарня-кондитерская."], "Maison Marques": ["Пекарня", "Пекарня на улице Леви."], "Pleincœur": ["Кондитерская", "Кондитерская Максима Фредерика."], "Aux Merveilleux de Fred": ["Кондитерская", "Пирожные «мервейё»: безе и взбитые сливки."], "Boulangerie Baptiste": ["Пекарня · Кондитерская", "Жоэль Дефив, «Лучший мастер Франции»."], "Fromagerie Lyre": ["Сырная лавка", "Выдержанные сыры."], "La Crèmerie du 17ème": ["Сырная лавка · Лёгкие блюда", "Сырная лавка с несколькими столиками."], "L’Atelier Rome": ["Кафе · Брассри", "Кафе-брассри в двух шагах от отеля."], "L’Atelier des Batignolles": ["Кафе · Бистро", "Кафе-бистро с террасой."], "Le Cyrano": ["Бистро · Бар", "Бистро, открытое с утра до позднего вечера."], "Les Caves Populaires": ["Винный бар", "Соседский винный бар."], "Le Dôme": ["Кафе · Брассри", "Соседское кафе-брассри."]}}, "es": {"short": "Direcciones", "link": "Nuestras direcciones del barrio", "kicker": "Alrededor de su hotel", "title": "Nuestras direcciones del barrio", "close": "Cerrar", "hint": "Toque una dirección para iniciar el itinerario a pie. Tiempos estimados desde el hotel.", "min": "min a pie", "cats": ["Restaurantes", "Para picar", "Panaderías y pastelerías", "Queserías", "Cafés y bares"], "items": {"Kokoya": ["Japonés", "Cocina japonesa."], "Bidoche": ["Carne · Carnicería", "Carnicería y restaurante de carnes."], "Breizh Café": ["Crepería bretona", "Crepes y galettes bretonas."], "Fagot": ["Bar de vinos · Tapas", "Bodega de vinos y platillos, en un pasaje."], "Buzkashi": ["Afgano", "Cocina afgana."], "Tonton des Dames": ["Carne · Bocadillos", "Carne y bocadillos, para tomar allí o para llevar."], "Les Frères des Batignolles": ["Kebab", "Kebab tradicional."], "Evi Evane": ["Griego", "Comida griega: pitas y souvlakis."], "Bacillus": ["Panadería · Pastelería", "Panadería-pastelería."], "Maison Marques": ["Panadería", "Panadería de la rue de Lévis."], "Pleincœur": ["Pastelería", "La pastelería de Maxime Frédéric."], "Aux Merveilleux de Fred": ["Pastelería", "Merveilleux: merengue y nata montada."], "Boulangerie Baptiste": ["Panadería · Pastelería", "Joël Defives, Mejor Artesano de Francia."], "Fromagerie Lyre": ["Quesería", "Quesos afinados."], "La Crèmerie du 17ème": ["Quesería · Comidas ligeras", "Quesería con algunas mesas."], "L’Atelier Rome": ["Café · Brasserie", "Café-brasserie a dos pasos del hotel."], "L’Atelier des Batignolles": ["Café · Bistró", "Café-bistró con terraza."], "Le Cyrano": ["Bistró · Bar", "Bistró abierto de la mañana a la noche."], "Les Caves Populaires": ["Bar de vinos", "Bar de vinos de barrio."], "Le Dôme": ["Café · Brasserie", "Café-brasserie de barrio."]}}, "de": {"short": "Adressen", "link": "Unsere Adressen im Viertel", "kicker": "Rund um Ihr Hotel", "title": "Unsere Adressen im Viertel", "close": "Schließen", "hint": "Tippen Sie auf eine Adresse, um die Fußgängerroute zu starten. Geschätzte Zeiten ab dem Hotel.", "min": "Min. zu Fuß", "cats": ["Restaurants", "Für zwischendurch", "Bäckereien & Konditoreien", "Käsereien", "Cafés & Bars"], "items": {"Kokoya": ["Japanisch", "Japanische Küche."], "Bidoche": ["Fleisch · Metzgerei", "Metzgerei und Fleischrestaurant."], "Breizh Café": ["Bretonische Crêperie", "Bretonische Crêpes und Galettes."], "Fagot": ["Weinbar · Tapas", "Weinbar mit kleinen Tellern, in einer Passage."], "Buzkashi": ["Afghanisch", "Afghanische Küche."], "Tonton des Dames": ["Fleisch · Sandwiches", "Fleisch und Sandwiches, vor Ort oder zum Mitnehmen."], "Les Frères des Batignolles": ["Kebab", "Kebab nach alter Art."], "Evi Evane": ["Griechisch", "Griechischer Feinkostladen: Pita und Souvlaki."], "Bacillus": ["Bäckerei · Konditorei", "Bäckerei und Konditorei."], "Maison Marques": ["Bäckerei", "Bäckerei in der Rue de Lévis."], "Pleincœur": ["Konditorei", "Die Konditorei von Maxime Frédéric."], "Aux Merveilleux de Fred": ["Konditorei", "Merveilleux: Baiser und Schlagsahne."], "Boulangerie Baptiste": ["Bäckerei · Konditorei", "Joël Defives, „Meilleur Ouvrier de France“."], "Fromagerie Lyre": ["Käserei", "Gereifte Käse."], "La Crèmerie du 17ème": ["Käserei · Kleine Gerichte", "Käserei mit ein paar Tischen."], "L’Atelier Rome": ["Café · Brasserie", "Café-Brasserie, nur ein paar Schritte vom Hotel."], "L’Atelier des Batignolles": ["Café · Bistro", "Café-Bistro mit Terrasse."], "Le Cyrano": ["Bistro · Bar", "Bistro, geöffnet von morgens bis spät."], "Les Caves Populaires": ["Weinbar", "Weinbar im Viertel."], "Le Dôme": ["Café · Brasserie", "Café-Brasserie im Viertel."]}}};
     var QUARTIER = [
       { fr: 'Restaurants', en: 'Restaurants', items: [
         { n: 'Kokoya', tf: 'Japonais', te: 'Japanese', a: '5 rue des Batignolles', m: 3, fr: 'Cuisine japonaise.', en: 'Japanese cooking.' },
@@ -1172,9 +1189,9 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
     var theme = s.theme || 'all';
     function metaOf(l) { return META[l.id] || ['art']; }
     function card(l) {
-      var v = (l[LG] || l.en), k = String(l.km).replace('.', DC) + ' km';
+      var v = (l[LG] || l.en), k = String(l.km).replace('.', DC) + UKM;
       return { title: v.title, tagline: v.tagline, tag: TH[metaOf(l)[0]], km: k,
-        meta: (metaOf(l)[1] ? k + ' · ' : '') + fmt(l.min || l.km / m.kmh * 60) + ' · ' + l.stops.length + ' ' + (l.stops.length > 1 ? t.stories : (fr ? 'histoire' : (t.story1 || 'story'))),
+        meta: (metaOf(l)[1] ? k + ' · ' : '') + fmt(l.min || l.km / m.kmh * 60) + ' · ' + NW(l.stops.length, 'stories'),
         open: function () { self.setState(Object.assign({ loopId: l.id, screen: 'loop' }, RESET)); } };
     }
     var mustL = opts.filter(function (l) { return metaOf(l)[1]; }).sort(function (a, b) { return metaOf(a)[1] - metaOf(b)[1]; });
@@ -1189,7 +1206,7 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
     var others = restL.filter(function (l) { return l.preset === runKm; }).sort(function (a, b) { return a.km - b.km; }).map(card);
     var byTimeView = s.catBy === 'time';
     var distBoxes = boxKm.map(function (k) {
-      var on = k === runKm, kmL = String(k).replace('.', DC) + ' km', tL = fmt(k / m.kmh * 60);
+      var on = k === runKm, kmL = String(k).replace('.', DC) + UKM, tL = fmt(k / m.kmh * 60);
       return { main: byTimeView ? tL : kmL, sub: byTimeView ? kmL : tL, on: on ? 'true' : 'false', border: on ? '#141210' : '#E2D9CA', bg: on ? '#141210' : '#FBF8F2', fg: on ? '#F4EFE6' : '#141210',
         pick: function () { self.setState({ runKm: k }); } };
     });
@@ -1211,27 +1228,27 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
       var c = card(l), must = !!metaOf(l)[1];
       return { title: c.title, tagline: c.tagline, km: c.km, open: c.open,
         tag: (must ? t.mustTag + ' · ' : '') + c.tag,
-        meta: fmt(l.min || l.km / m.kmh * 60) + ' · ' + l.stops.length + ' ' + (l.stops.length > 1 ? t.stories : (fr ? 'histoire' : (t.story1 || 'story'))) + (hasAudio ? ' · ' + t.withAudio : ''),
+        meta: fmt(l.min || l.km / m.kmh * 60) + ' · ' + NW(l.stops.length, 'stories') + (hasAudio ? ' · ' + t.withAudio : ''),
         bg: must ? '#141210' : '#FBF8F2', fg: must ? '#F4EFE6' : '#141210', bd: must ? '#141210' : '#E2D9CA', tagC: must ? '#C9A66B' : '#7A5C2E', subC: must ? '#CFC6B8' : '#5C564E' };
     });
     var chipStyle = function (on) { return { on: on ? 'true' : 'false', border: on ? '#141210' : '#E2D9CA', bg: on ? '#141210' : '#FBF8F2', fg: on ? '#F4EFE6' : '#141210' }; };
     var chips = catBy === 'dist'
-      ? [null].concat(m.km).map(function (k) { return Object.assign(chipStyle(k === catKm), { label: k ? k + ' km' : t.allDist, pick: function () { self.setState({ catKm: k }); } }); })
+      ? [null].concat(m.km).map(function (k) { return Object.assign(chipStyle(k === catKm), { label: k ? k + UKM : t.allDist, pick: function () { self.setState({ catKm: k }); } }); })
       : ['all'].concat(themesAll).map(function (th) { return Object.assign(chipStyle(th === catTheme), { label: th === 'all' ? t.allThemes : TH[th], pick: function () { self.setState({ theme: th }); } }); });
     var segOf = function (on) { return { on: on ? 'true' : 'false', bg: on ? '#141210' : 'transparent', fg: on ? '#F4EFE6' : '#141210' }; };
     var LV = Math.min(s.lvl || 2, L.levels ? Math.max.apply(null, L.levels) : 2), KEEP = L.levels ? L.stops.map(function (x, i) { return i; }).filter(function (i) { return L.levels[i] <= LV; }) : null;
     var keepOf = function (a) { return KEEP && a ? KEEP.map(function (i) { return a[i]; }) : a; };
     STOPS = keepOf(L.stops); STOPS_REF[0] = STOPS;
     var EX = keepOf(L.pins), OFF = keepOf(L.off) || [];
-    var LVL_LB = ({ fr: ['Tranquille', 'Normal', 'Gourmand'], en: ['Easy', 'Normal', 'Foodie'], zh: ['轻松', '标准', '美食'], ar: ['هادئ', 'عادي', 'ذوّاق'], ru: ['Спокойно', 'Обычно', 'Гурман'] })[LG] || ['Easy', 'Normal', 'Foodie'];
+    var LVL_LB = ({ fr: ['Tranquille', 'Normal', 'Gourmand'], en: ['Easy', 'Normal', 'Foodie'], zh: ['轻松', '标准', '美食'], ar: ['هادئ', 'عادي', 'ذوّاق'], ru: ['Спокойно', 'Обычно', 'Гурман'], es: ['Tranquilo', 'Normal', 'Gourmet'], de: ['Gemütlich', 'Normal', 'Genießer'] })[LG] || ['Easy', 'Normal', 'Foodie'];
     var LMAX = L.levels ? Math.max.apply(null, L.levels) : 0;
-    if (L.autoLvl) LVL_LB = LVL_LB.slice(0, 2).concat([({ fr: 'Complet', en: 'Full', zh: '完整', ar: 'كامل', ru: 'Полностью' })[LG] || 'Full']);
+    if (L.autoLvl) LVL_LB = LVL_LB.slice(0, 2).concat([({ fr: 'Complet', en: 'Full', zh: '完整', ar: 'كامل', ru: 'Полностью', es: 'Completo', de: 'Komplett' })[LG] || 'Full']);
     var lvlChips = L.levels ? [1, 2, 3].slice(0, LMAX).map(function (n) { var on = n === LV; return { label: LVL_LB[n - 1], on: on ? 'true' : 'false', bg: on ? '#141210' : '#FBF8F2', fg: on ? '#F4EFE6' : '#141210', bd: on ? '#141210' : '#E2D9CA', pick: function () { self.stopSpeak && self.stopSpeak(); self.setState({ lvl: n, story: 0, sel: -1, longOpen: null }); } }; }) : [];
     var HOTEL = [488.5, 16.7];
     var LT = (L[LG] || L.en);
     var loopOpts = [].map(function (l, i) {
       var on = l === L, v = (l[LG] || l.en);
-      return { title: v.title, tagline: v.tagline, meta: String(l.km).replace('.', DC) + ' km · ' + l.stops.length + ' ' + (l.stops.length > 1 ? t.stories : (fr ? 'histoire' : (t.story1 || 'story'))),
+      return { title: v.title, tagline: v.tagline, meta: String(l.km).replace('.', DC) + UKM + ' · ' + NW(l.stops.length, 'stories'),
         border: on ? '#141210' : '#E2D9CA', bg: on ? '#141210' : '#FBF8F2', fg: on ? '#F4EFE6' : '#141210', sub: on ? '#CFC6B8' : '#5C564E',
         pick: function () { self.setState(Object.assign({ loop: i }, RESET)); } };
     });
@@ -1303,8 +1320,8 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
       nav = {
         me: 'translate(' + me[0].toFixed(1) + ' ' + me[1].toFixed(1) + ') scale(' + (1 / z).toFixed(3) + ')', walked: walked, walkedPts: walkedPts, meXY: me, head: head, prog: g.total ? prog / g.total : 0,
         nextN: nextI + 1, nextTitle: nv.title,
-        nextDist: distNext < 1000 ? (Math.round(distNext / 10) * 10) + ' m' : (distNext / 1000).toFixed(1).replace('.', DC) + ' km',
-        rem: remKm.toFixed(1).replace('.', DC) + ' km · ' + fmt(remKm / m.kmh * 60),
+        nextDist: distNext < 1000 ? (Math.round(distNext / 10) * 10) + UM : (distNext / 1000).toFixed(1).replace('.', DC) + UKM,
+        rem: remKm.toFixed(1).replace('.', DC) + UKM + ' · ' + fmt(remKm / m.kmh * 60),
         src: { gps: t.navGps, far: t.navFar, manual: t.navManual, wait: t.navWait }[s.navSrc] || t.navWait,
         isSim: s.navSrc === 'manual' || s.navSrc === 'far', srcDot: s.navSrc === 'gps' ? '#2F7A4A' : s.navSrc === 'wait' ? '#C9A66B' : '#9A9186',
         hasPopup: s.popup != null && !s.navDone, popN: s.popup != null ? s.popup + 1 : 0,
@@ -1390,7 +1407,7 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
       toggleAuto: function () { self.setState({ voiceOn: s.voiceOn === false }); },
       recenter: function () { self.setState({ follow: true }); },
       hasLoops: !!POOL, loopOpts: loopOpts, must: must, others: others, themeChips: themeChips, isRunCat: isRunCat, notRunCat: !isRunCat, distBoxes: distBoxes, distCols: m.km.length % 3 === 0 ? 3 : m.km.length, moreLabel: isRunCat ? t.byDist : t.moreIdeas,
-      hasLvl: !!L.levels, noLvl: !L.levels, lvlChips: lvlChips, loopTitle: LT.title, stepsTitle: STOPS.length + ' ' + (STOPS.length > 1 ? t.steps : (fr ? 'étape' : (t.step1 || 'stop'))), mapAlt: t.mapAltPre + LT.title + ', ' + String(km).replace('.', DC) + ' km',
+      hasLvl: !!L.levels, noLvl: !L.levels, lvlChips: lvlChips, loopTitle: LT.title, stepsTitle: NW(STOPS.length, 'steps'), mapAlt: t.mapAltPre + LT.title + ', ' + String(km).replace('.', DC) + UKM,
       zoomIn: function () { var M = self._map; if (M) M.easeTo({ zoom: M.getZoom() + 0.678, duration: 260 }); },
       zoomOut: function () { var M = self._map; if (M) M.easeTo({ zoom: M.getZoom() - 0.678, duration: 260 }); },
       me: s.gps ? { t: 'translate(' + s.gps.x.toFixed(1) + ' ' + s.gps.y.toFixed(1) + ') scale(' + (1 / z).toFixed(3) + ')', disp: 'inline', acc: Math.min(140, Math.max(0, (s.gps.acc || 0) / 4.494 * z)).toFixed(1) } : { t: 'translate(0 0)', disp: 'none', acc: 0 },
@@ -1475,12 +1492,17 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
       setFr: function () { self.setState({ lang: 'fr' }); },
       setEn: function () { self.setState({ lang: 'en' }); },
       setZh: function () { self.setState({ lang: 'zh' }); }, setAr: function () { self.setState({ lang: 'ar' }); }, setRu: function () { self.setState({ lang: 'ru' }); },
+      langOpen: !!s.langOpen, langOpenStr: s.langOpen ? 'true' : 'false', langToggle: function () { self.setState({ langOpen: !s.langOpen }); },
+      langName: (LANGS.filter(function (g) { return g[0] === LG; })[0] || LANGS[0])[1],
+      langAria: ({ fr: 'Choisir la langue', en: 'Choose language', es: 'Elegir idioma', de: 'Sprache wählen', zh: '选择语言', ar: 'اختيار اللغة', ru: 'Выбрать язык' })[LG] || 'Language',
+      langList: LANGS.map(function (g) { var on = g[0] === LG; return { code: g[0], label: g[1], on: on ? 'true' : 'false', bg: on ? '#C9A66B' : 'transparent', fg: on ? '#141210' : '#F4EFE6', pick: function () { self.setState({ lang: g[0], langOpen: false }); } }; }),
       fr: tog(LG === 'fr'), en: tog(LG === 'en'), zh: tog(LG === 'zh'), ar: tog(LG === 'ar'), ru: tog(LG === 'ru'),
       pickWalk: pick('walk'), pickRun: pick('run'), pickBike: pick('bike'), pickScoot: pick('scoot'),
       mWalk: sel(s.mode === 'walk'), mRun: sel(s.mode === 'run'), mBike: sel(s.mode === 'bike'), mScoot: sel(s.mode === 'scoot'),
       modeLabel: m.label,
+      mSub: { walk: '15 ' + (t.uMin || 'min') + ' – 10' + UKM, run: '5 – 25' + UKM, bike: '10 – 25' + UKM, scoot: '6 – 24' + UKM },
       dists: dists,
-      loopMeta: m.label + ' · ' + String(km).replace('.', DC) + ' km · ' + fmt(L.min || km / m.kmh * 60) + ' · ' + STOPS.length + ' ' + (STOPS.length > 1 ? t.stories : (fr ? 'histoire' : (t.story1 || 'story'))),
+      loopMeta: m.label + ' · ' + String(km).replace('.', DC) + UKM + ' · ' + fmt(L.min || km / m.kmh * 60) + ' · ' + NW(STOPS.length, 'stories'),
       total: STOPS.length,
       stops: stops,
       openFirst: function () { self.startNav(true); },
@@ -1508,7 +1530,7 @@ hook: "Before his famous cork-lined bedroom, Proust lived here, next to the park
       }),
       qHint: QL[LG] ? QL[LG].hint : fr ? 'Touchez une adresse pour lancer l’itinéraire à pied. Temps estimés depuis l’hôtel.' : 'Tap an address to start walking directions. Times estimated from the hotel.',
       exListen: function () { if (s.speaking) { self.stopSpeak(); self.setState({ exPlaying: false }); } else { self.speakText(t.exTitle + '. ' + t.exText); self.setState({ exPlaying: true }); } },
-      catList: catList, chips: chips, catEmpty: catList.length === 0, catCount: catList.length + ' ' + (catList.length > 1 ? t.catMany : t.catOne),
+      catList: catList, chips: chips, catEmpty: catList.length === 0, catCount: NW(catList.length, 'routes'),
       segD: segOf(!byTimeView), segT: segOf(byTimeView),
       byDist: function () { self.setState({ catBy: 'dist' }); }, byTime: function () { self.setState({ catBy: 'time' }); },
       story: Object.assign({ n: s.story + 1, title: sv.title, kind: sv.kind, hook: sv.hook, look: sv.look || '', body: sv.body, hasMore: false, src: fr ? STOPS[s.story].srcFr : STOPS[s.story].srcEn }, longView(s.story, 's')),

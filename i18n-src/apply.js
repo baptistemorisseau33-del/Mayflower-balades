@@ -1,14 +1,15 @@
 window.MF_I18N_APPLY = function (lists) {
   var I = window.MF_I18N || {};
   function n(t) { return (t || '').replace(/’/g, "'").trim(); }
-  ['zh', 'ar', 'ru'].forEach(function (L) {
+  ['zh', 'ar', 'ru', 'es', 'de'].forEach(function (L) {
     var D = I[L]; if (!D) return;
     var S = {}; for (var k in (D.stops || {})) S[n(k)] = D.stops[k];
     function st(s) {
       if (!s || !s.fr || !s.en || s[L]) return;
       var x = S[n(s.fr.title)]; if (!x) return;
-      var v = Object.assign({}, s.en, { title: x[0], kind: x[1], tease: x[2], teaseLook: x[3], hook: '', look: '' });
-      if (x[5]) { v.short = x[4]; v.long = x[5]; v.body = x[4]; } else { v.body = x[4]; delete v.short; delete v.long; }
+      var v = Object.assign({}, s.en, { title: x[0] || s.en.title, kind: x[1] || s.en.kind });
+      if (x[4]) { v.tease = x[2]; v.teaseLook = x[3]; v.hook = ''; v.look = '';
+        if (x[5]) { v.short = x[4]; v.long = x[5]; v.body = x[4]; } else { v.body = x[4]; delete v.short; delete v.long; } }
       s[L] = v;
     }
     lists.forEach(function (A) {
